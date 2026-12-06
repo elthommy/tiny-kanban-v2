@@ -8,7 +8,7 @@ on:
 # Don't waste minutes on outdated pushes to the same branch/PR.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # CI only reads the code; keep the token read-only whatever the repo default.
 permissions:
